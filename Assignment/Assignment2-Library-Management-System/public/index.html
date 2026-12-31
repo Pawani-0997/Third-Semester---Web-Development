@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="brand">📚 BookNest</div><p>Library Management System</p></header>
+  <main>
+    <section class="intro"><div><span class="eyebrow">YOUR DIGITAL LIBRARY</span><h1>Manage your books<br>in one place.</h1><p>Add, update, browse and remove book records easily.</p></div><div class="book-art">📖</div></section>
+    <section class="panel">
+      <div class="section-heading"><div><span class="eyebrow">BOOK COLLECTION</span><h2>Book records</h2></div><span id="bookCount" class="count">0 books</span></div>
+      <form id="bookForm">
+        <input type="hidden" id="bookId">
+        <label>Book title<input id="title" placeholder="Enter book title" required></label>
+        <label>Author<input id="author" placeholder="Enter author name" required></label>
+        <label>Category<input id="category" placeholder="e.g. Fiction" required></label>
+        <label>Publication year<input id="year" type="number" min="1" max="2100" placeholder="e.g. 2024" required></label>
+        <div class="actions"><button type="submit" id="saveButton">＋ Add book</button><button type="button" id="cancelButton" class="secondary hidden">Cancel edit</button></div>
+      </form>
+      <p id="message" role="status"></p>
+      <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>YEAR</th><th>ACTIONS</th></tr></thead><tbody id="bookList"></tbody></table></div>
+    </section>
+  </main>
+  <footer>BookNest · Simple library management</footer>
+  <script src="script.js"></script>
+</body></html>
