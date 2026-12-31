@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "CampusFlow SMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5050/api/health"
+      }
+    },
+    {
+      "name": "Storage Meta",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5050/api/students/meta"
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5050/api/students"
+      }
+    },
+    {
+      "name": "Student Stats",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5050/api/students/stats"
+      }
+    },
+    {
+      "name": "Add Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rollNo\": \"2500320100999\", \"name\": \"Test Student\", \"email\": \"test@abes.ac.in\", \"course\": \"CSE\", \"year\": 2, \"age\": 20, \"status\": \"Active\"}"
+        },
+        "url": "http://localhost:5050/api/students"
+      }
+    }
+  ]
+}

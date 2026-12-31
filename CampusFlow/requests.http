@@ -1,0 +1,41 @@
+### Health check
+GET http://localhost:5050/api/health
+
+### Active storage mode
+GET http://localhost:5050/api/students/meta
+
+### List students with filters
+GET http://localhost:5050/api/students?course=CSE&status=Active&sortBy=name&order=asc
+
+### Analytics stats
+GET http://localhost:5050/api/students/stats
+
+### Create student
+POST http://localhost:5050/api/students
+Content-Type: application/json
+
+{
+  "rollNo": "2500320100999",
+  "name": "Test Student",
+  "email": "test.student@abes.ac.in",
+  "course": "CSE",
+  "year": 2,
+  "age": 20,
+  "status": "Active"
+}
+
+### Bulk import
+POST http://localhost:5050/api/students/bulk
+Content-Type: application/json
+
+[
+  {
+    "rollNo": "2500320100901",
+    "name": "Bulk One",
+    "email": "bulk1@abes.ac.in",
+    "course": "IT",
+    "year": 1,
+    "age": 18,
+    "status": "Active"
+  }
+]

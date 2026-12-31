@@ -1,0 +1,57 @@
+[
+  {
+    "_id": "stu_1001",
+    "rollNo": "2500320100801",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@abes.ac.in",
+    "course": "CSE",
+    "year": 2,
+    "age": 20,
+    "status": "Active",
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "_id": "stu_1002",
+    "rollNo": "2500320100802",
+    "name": "Diya Verma",
+    "email": "diya.verma@abes.ac.in",
+    "course": "ECE",
+    "year": 3,
+    "age": 21,
+    "status": "Active",
+    "createdAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "_id": "stu_1003",
+    "rollNo": "2500320100803",
+    "name": "Rohan Gupta",
+    "email": "rohan.gupta@abes.ac.in",
+    "course": "IT",
+    "year": 1,
+    "age": 19,
+    "status": "Active",
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "_id": "stu_1004",
+    "rollNo": "2500320100804",
+    "name": "Meera Nair",
+    "email": "meera.nair@abes.ac.in",
+    "course": "CSE",
+    "year": 4,
+    "age": 22,
+    "status": "Inactive",
+    "createdAt": "2026-12-04T10:00:00.000Z"
+  },
+  {
+    "_id": "stu_1005",
+    "rollNo": "2500320100805",
+    "name": "Kabir Singh",
+    "email": "kabir.singh@abes.ac.in",
+    "course": "ME",
+    "year": 2,
+    "age": 20,
+    "status": "Graduated",
+    "createdAt": "2026-12-05T10:00:00.000Z"
+  }
+]

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow — Student Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>CampusFlow</h1>
+        <p>Student Management System — FSD Workshop Mini Project</p>
+      </div>
+      <div class="header-actions">
+        <span id="storagePill" class="pill">Storage: Loading...</span>
+        <button id="themeToggle" class="btn" type="button">Dark Mode</button>
+        <button id="exportCsvBtn" class="btn" type="button">Export CSV</button>
+        <button id="addStudentBtn" class="btn btn-primary" type="button">+ Add Student</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="label">Total Students</div>
+        <div id="kpiTotal" class="value">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Active Students</div>
+        <div id="kpiActive" class="value">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Courses Offered</div>
+        <div id="kpiCourses" class="value">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Average Age</div>
+        <div id="kpiAvgAge" class="value">0</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search by name, roll no, email... (Press /)" />
+      <select id="courseFilter">
+        <option value="All">All Courses</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+        <option value="ECE">ECE</option>
+        <option value="ME">ME</option>
+        <option value="EE">EE</option>
+      </select>
+      <select id="yearFilter">
+        <option value="All">All Years</option>
+        <option value="1">Year 1</option>
+        <option value="2">Year 2</option>
+        <option value="3">Year 3</option>
+        <option value="4">Year 4</option>
+      </select>
+      <select id="statusFilter">
+        <option value="All">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Graduated">Graduated</option>
+      </select>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Year</th>
+            <th>Age</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr><td colspan="8" class="empty">Loading students...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="studentModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="modalTitle">Add Student</h2>
+      <form id="studentForm">
+        <input type="hidden" id="studentId" />
+        <div class="form-group">
+          <label for="rollNo">Roll Number</label>
+          <input id="rollNo" type="text" required placeholder="e.g. 2500320100808" />
+        </div>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" required placeholder="e.g. Pawani Dubey" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="name@abes.ac.in" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course">Course</label>
+            <select id="course" required>
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="ECE">ECE</option>
+              <option value="ME">ME</option>
+              <option value="EE">EE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input id="age" type="number" min="15" max="80" required value="20" />
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+        </div>
+        <div id="formError" class="error-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Delete Student</h2>
+      <p id="deletePrompt">Are you sure you want to delete this student record?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
